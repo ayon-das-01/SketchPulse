@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SketchPulse")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9287f20ed46ee91b159a7200feb56e0cdce2a55d")]
 [assembly: System.Reflection.AssemblyProductAttribute("SketchPulse")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SketchPulse")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
