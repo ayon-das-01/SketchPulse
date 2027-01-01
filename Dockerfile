@@ -3,13 +3,13 @@
 FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /src
 
-# Copy csproj and restore NuGet packages as a cached layer
-COPY *.csproj ./
-RUN dotnet restore
+# Copy csproj from subfolder and restore NuGet packages as a cached layer
+COPY SketchPulse/*.csproj ./SketchPulse/
+RUN dotnet restore SketchPulse/SketchPulse.csproj
 
 # Copy source code and publish release output
 COPY . ./
-RUN dotnet publish -c Release -o /app/publish --no-restore
+RUN dotnet publish SketchPulse/SketchPulse.csproj -c Release -o /app/publish --no-restore
 
 FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS final
 WORKDIR /app
