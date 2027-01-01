@@ -1,0 +1,47 @@
+:root {
+    --bg: #f5f7fa;
+    --surface: #ffffff;
+    --border: #e2e8f0;
+    --ink: #0f172a;
+}
+
+body {
+    background: var(--bg);
+    color: var(--ink);
+}
+
+.thumb {
+    height: 120px;
+    object-fit: cover;
+    background: #e9ecef;
+}
+
+.tool-btn {
+    width: 42px;
+    font-size: 11px;
+    padding: 4px 0;
+}
+
+.tool-btn.active {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+}
+
+.page-chip {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 6px;
+    padding: 2px 8px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.page-chip.active {
+    border-color: var(--ink);
+    font-weight: 600;
+}
+
+#zoomLabel {
+    font-variant-numeric: tabular-nums;
+}
