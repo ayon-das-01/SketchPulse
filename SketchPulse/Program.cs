@@ -4,8 +4,13 @@ using SketchPulse.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddSignalR();
-builder.Services.AddSingleton(sp =>
-    new BoardStore(Path.Combine(sp.GetRequiredService<IWebHostEnvironment>().ContentRootPath, "boards.json")));
+
+var storePath = builder.Configuration["BOARD_STORE_PATH"];
+if (string.IsNullOrWhiteSpace(storePath))
+{
+    storePath = Path.Combine(builder.Environment.ContentRootPath, "boards.json");
+}
+builder.Services.AddSingleton(new BoardStore(storePath));
 
 var app = builder.Build();
 app.UseDefaultFiles();

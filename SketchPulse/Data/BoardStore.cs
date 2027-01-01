@@ -12,7 +12,10 @@ public sealed class BoardStore
 
     public BoardStore(string path)
     {
-        _path = path;
+        _path = Path.GetFullPath(path);
+        var dir = Path.GetDirectoryName(_path);
+        if (!string.IsNullOrWhiteSpace(dir)) Directory.CreateDirectory(dir);
+
         if (!File.Exists(_path)) return;
         var list = JsonSerializer.Deserialize<List<BoardDto>>(File.ReadAllText(_path)) ?? [];
         foreach (var b in list) _boards[b.Id] = b;
@@ -36,7 +39,7 @@ public sealed class BoardStore
             History = []
         };
         _boards[board.Id] = board;
-        Persist();
+        lock (_lock) { Persist(); }
         return board;
     }
 
@@ -100,5 +103,14 @@ public sealed class BoardStore
         }
     }
 
-    private void Persist() => File.WriteAllText(_path, JsonSerializer.Serialize(_boards.Values.ToList()));
+    private void Persist()
+    {
+        var dir = Path.GetDirectoryName(_path);
+        if (!string.IsNullOrWhiteSpace(dir)) Directory.CreateDirectory(dir);
+
+        var json = JsonSerializer.Serialize(_boards.Values.ToList());
+        var tmpPath = _path + ".tmp";
+        File.WriteAllText(tmpPath, json);
+        File.Move(tmpPath, _path, overwrite: true);
+    }
 }
